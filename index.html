@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>COVID-19 Cases and Fatality in U.S. States</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23315e9d'/%3E%3Ctext x='32' y='42' text-anchor='middle' font-family='Arial' font-size='30' font-weight='700' fill='white'%3EC%3C/text%3E%3C/svg%3E">
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/d3@7"></script>
+  </head>
+  <body>
+    <header class="page-header">
+      <div class="app-shell header-grid">
+        <div>
+          <h1>COVID-19 in the United States: Scale, Timing, and Fatality</h1>
+          <p class="lede">
+            A D3 story showing how national waves, state case totals, and case fatality ratios tell different parts of the pandemic.
+          </p>
+        </div>
+        <dl class="fact-strip" aria-label="Dataset summary">
+          <div>
+            <dt>Data range</dt>
+            <dd id="dateRange">Loading</dd>
+          </div>
+          <div>
+            <dt>Total cases</dt>
+            <dd id="totalCases">Loading</dd>
+          </div>
+          <div>
+            <dt>Total deaths</dt>
+            <dd id="totalDeaths">Loading</dd>
+          </div>
+          <div>
+            <dt>National CFR</dt>
+            <dd id="nationalCfr">Loading</dd>
+          </div>
+        </dl>
+      </div>
+    </header>
+
+    <main class="app-shell">
+      <section class="scene-panel" aria-labelledby="sceneTitle">
+        <div class="scene-copy" aria-live="polite">
+          <h2 id="sceneTitle">Loading data</h2>
+          <p id="sceneBody">The visualization will appear after the CSV loads.</p>
+        </div>
+
+        <div class="chart-frame" id="chartFrame">
+          <div class="controls is-hidden" id="controlsPanel" aria-label="Scene controls">
+            <label class="control-field" id="metricField">
+              <span>Rank states by</span>
+              <select id="metricSelect">
+                <option value="cases">Cumulative cases</option>
+                <option value="deaths">Cumulative deaths</option>
+                <option value="cfr">Case fatality ratio</option>
+              </select>
+            </label>
+            <label class="control-field" id="stateField">
+              <span>Focus state</span>
+              <select id="stateSelect"></select>
+            </label>
+            <button class="control-action is-hidden" id="resetZoomButton" type="button">Reset zoom</button>
+            <p class="control-help" id="controlHelp">Use the controls or click a chart mark to update the focus state.</p>
+          </div>
+          <svg id="chart" role="img" aria-labelledby="sceneTitle sceneBody"></svg>
+          <div class="tooltip" id="tooltip" aria-hidden="true"></div>
+        </div>
+
+        <div class="step-controls">
+          <button id="prevButton" type="button">Previous</button>
+          <nav class="story-nav" aria-label="Story scenes">
+            <button class="scene-button is-active" type="button" data-scene="0" aria-label="1. National waves" aria-current="step">1</button>
+            <button class="scene-button" type="button" data-scene="1" aria-label="2. State ranking">2</button>
+            <button class="scene-button" type="button" data-scene="2" aria-label="3. Fatality view">3</button>
+          </nav>
+          <button id="nextButton" type="button">Next</button>
+        </div>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
